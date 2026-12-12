@@ -6,7 +6,7 @@
     <meta name="description" content="Room Modes Optimizer — frequency-domain FEM, MSFD and genetic optimization for small-room acoustics. A project by Juan Aldrey Alurralde, Tomás Díaz, Álvaro Agustín Lobo and Joaquín Varela.">
     <meta name="theme-color" content="#0a0c10">
     <title>Room Modes Optimizer — Juan Aldrey Alurralde</title>
-    <link rel="stylesheet" href="../../styles.css?v=20260929a">
+    <link rel="stylesheet" href="../../styles.css?v=20261212-jaas">
     <script src="../../script.js" defer></script>
   </head>
   <body id="top" class="project-page modal-page">
@@ -19,11 +19,11 @@
       <section class="project-hero section-shell">
         <div class="project-hero-copy reveal">
           <p class="eyebrow">01 / Computational acoustics</p>
-          <p class="modal-paper-note">Research paper · To be presented at JAAS on November 27, 2026</p>
+          <p class="modal-paper-note">Research paper · Presented at JAAS on November 27, 2026</p>
           <h1>Room Modes Optimizer</h1>
           <p class="project-lead">A tool for comparing and improving low-frequency sound fields in small rooms. It combines direct frequency-domain FEM, a spatial and spectral metric, and genetic optimization of room geometry.</p>
           <p class="project-role">I led the four-person team and programmed the entire computational backend. Joaquín Varela developed the associated GUI.</p>
-          <div class="project-actions"><a class="button button-primary" href="https://github.com/JuanAldrey/room-modal-optimizer" target="_blank" rel="noreferrer">Explore the code ↗</a><a class="button button-secondary" href="../../downloads/Room_Modal_Optimizer_JAAS_EN_review.pdf" target="_blank" rel="noreferrer">Read paper (draft) ↗</a></div>
+          <div class="project-actions"><a class="button button-primary" href="https://github.com/JuanAldrey/room-modal-optimizer" target="_blank" rel="noreferrer">Explore the code ↗</a><a class="button button-secondary" href="https://www.researchgate.net/publication/418547520_Optimizacion_modal_de_recintos_pequenos_mediante_FEM_y_algoritmos_geneticos" target="_blank" rel="noreferrer">Read the paper ↗</a></div>
         </div>
         <div class="modal-hero-side reveal">
           <figure class="modal-hero-image"><img src="../../assets/images/modal-room-visualization.png" alt="Three-dimensional living room visualization with a color map of its simulated acoustic field" width="1136" height="789"></figure>
@@ -31,7 +31,7 @@
             <div><dt>Team</dt><dd>Juan Aldrey Alurralde<br>Tomás Díaz<br>Álvaro Agustín Lobo<br>Joaquín Varela</dd></div>
             <div><dt>Focus</dt><dd>Small-room acoustics<br>20–200 Hz</dd></div>
             <div><dt>Methods</dt><dd>Gmsh · FEM<br>MSFD · genetic algorithm</dd></div>
-            <div><dt>Status</dt><dd>To be presented at JAAS<br>November 27, 2026</dd></div>
+            <div><dt>Presentation</dt><dd>JAAS, UNTREF<br><time datetime="2026-11-27">November 27, 2026</time></dd></div>
           </dl>
         </div>
       </section>
@@ -49,20 +49,19 @@
         <div class="section-shell">
           <div class="section-heading modal-section-heading reveal"><div class="modal-heading-label"><p class="eyebrow">Method</p><span aria-hidden="true">02</span></div><h2>From geometry to a comparable acoustic score</h2></div>
           <ol class="modal-flow reveal" aria-label="Room evaluation and optimization workflow">
-            <li><span>01</span><strong>Candidate geometry</strong><p>Change admissible room dimensions and vertices; hold the source and audience area fixed for the comparison.</p></li>
-            <li><span>02</span><strong>Mesh + direct FEM</strong><p>Generate a 3D mesh and solve the forced acoustic field across the frequency range.</p></li>
+            <li><span>01</span><strong>Candidate geometry</strong><p>Generate a candidate room geometry by varying the vertices, number of walls, and wall inclinations.</p></li>
+            <li><span>02</span><strong>Mesh + FEM</strong><p>Generate a 3D mesh and solve the forced acoustic field across the frequency range.</p></li>
             <li><span>03</span><strong>Receiver responses</strong><p>Sample the computed fields on a grid of listening positions.</p></li>
             <li><span>04</span><strong>MSFD evaluation</strong><p>Find the best admissible receiver combination and score the geometry without rerunning FEM for each combination.</p></li>
             <li><span>05</span><strong>Genetic search</strong><p>Use the score to guide the next candidate geometry, then repeat the evaluation.</p></li>
           </ol>
-          <p class="flow-note reveal">The genetic algorithm explores geometry; receiver selection is performed within each candidate's already simulated sound field.</p>
         </div>
       </section>
 
       <section class="case-section section-shell">
         <div class="case-label reveal"><p class="eyebrow">Checks</p><span>03</span></div>
         <div class="case-copy reveal">
-          <h2>Three checks shaped the method.</h2>
+          <h2>Validation and sensitivity checks</h2>
           <div class="modal-checks">
             <article><span>01 / External comparison</span><h3>BRAS CR2 benchmark</h3><p>Measured and simulated responses for ten source–receiver pairs were compared over 20–200 Hz. The mean correlation was about 0.70 for second-order FEM: a semiquantitative check of broad spectral trends, not a claim of exact prediction.</p></article>
             <article><span>02 / Numerical choice</span><h3>First versus second order</h3><p>First-order FEM preserved the MSFD ranking of the second-order reference across the tested cases (mean Spearman correlation 0.97), supporting a less costly solver for the search.</p></article>
@@ -97,10 +96,23 @@
         </div>
       </section>
 
+      <section id="jaas" class="modal-jaas section-shell section-block" aria-labelledby="jaas-title">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Conference</p>
+          <h2 id="jaas-title">Presentation at JAAS</h2>
+          <p>We presented the paper at the Jornadas de Acústica, Audio y Sonido at UNTREF on <time datetime="2026-11-27">November 27, 2026</time>.</p>
+        </div>
+        <div class="modal-jaas-gallery reveal">
+          <img class="modal-jaas-search" src="../../assets/images/modal-jaas-genetic-search.webp" alt="Two presenters onstage next to a slide explaining genetic algorithms" width="1600" height="1200" loading="lazy" decoding="async">
+          <img class="modal-jaas-presenters" src="../../assets/images/modal-jaas-presenters.webp" alt="Two presenters onstage, one speaking into a handheld microphone" width="1200" height="1600" loading="lazy" decoding="async">
+          <img class="modal-jaas-fem" src="../../assets/images/modal-jaas-fem.webp" alt="Two presenters next to a slide showing finite-element meshing" width="1600" height="1200" loading="lazy" decoding="async">
+        </div>
+      </section>
+
       <section class="report-section section-block">
         <div class="section-shell"><div class="report-callout reveal">
-          <div><p class="eyebrow">Documentation</p><h3>Research paper and code</h3><p>This research paper will be presented at JAAS (Jornadas de Acústica, Audio y Sonido) on November 27, 2026. The English manuscript is available as a draft for review. The source code is available in the project repository.</p></div>
-          <div class="report-actions"><a class="button button-primary" href="https://github.com/JuanAldrey/room-modal-optimizer" target="_blank" rel="noreferrer">View repository ↗</a><a class="button button-secondary" href="../../downloads/Room_Modal_Optimizer_JAAS_EN_review.pdf" target="_blank" rel="noreferrer">Read paper (draft) ↗</a></div>
+          <div><p class="eyebrow">Documentation</p><h3>Research paper and code</h3></div>
+          <div class="report-actions"><a class="button button-primary" href="https://github.com/JuanAldrey/room-modal-optimizer" target="_blank" rel="noreferrer">View repository ↗</a><a class="button button-secondary" href="https://www.researchgate.net/publication/418547520_Optimizacion_modal_de_recintos_pequenos_mediante_FEM_y_algoritmos_geneticos" target="_blank" rel="noreferrer">Read the paper ↗</a></div>
         </div></div>
       </section>
       <nav class="project-pagination section-shell" aria-label="Project navigation">

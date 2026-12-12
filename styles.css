@@ -406,6 +406,22 @@ dd { margin: 0; font-size: .86rem; color: var(--text); }
 .modal-convergence-copy h3 { font-size: clamp(1.7rem, 2.8vw, 2.6rem); margin-bottom: 22px; }
 .modal-convergence-copy p:last-child { color: var(--muted); max-width: 52ch; }
 .modal-convergence img { max-height: 350px; object-fit: contain; }
+.modal-jaas { padding-block: clamp(48px, 7vw, 92px); }
+.modal-jaas .section-heading { margin-bottom: clamp(24px, 4vw, 40px); }
+.modal-jaas-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 9fr);
+  grid-template-areas: "search presenters" "fem presenters";
+  gap: clamp(12px, 2vw, 20px);
+  align-items: start;
+}
+.modal-jaas-gallery img { width: 100%; height: auto; border: 1px solid var(--line); }
+.modal-jaas-search { grid-area: search; }
+.modal-jaas-presenters { grid-area: presenters; }
+.modal-jaas-fem { grid-area: fem; }
+@media (max-width: 680px) {
+  .modal-jaas-gallery { grid-template-columns: minmax(0, 1fr); grid-template-areas: "search" "presenters" "fem"; }
+}
 .project-pagination:has(a + a) { grid-template-columns: 1fr 1fr; }
 .project-pagination:has(a + a) a:last-child { text-align: right; }
 
